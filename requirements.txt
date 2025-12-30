@@ -2,5 +2,4 @@ streamlit
 requests
 pandas
 statsmodels
-sqlite3
 streamlit-autorefresh
