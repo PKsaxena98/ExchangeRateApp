@@ -4,10 +4,12 @@ import pandas as pd
 from database import init_db, insert_rate, fetch_history
 from forecast import forecast_rates
 from streamlit_autorefresh import st_autorefresh
+from datetime import datetime, timedelta
 
-st_autorefresh(interval=60000, key="refresh")
+# Auto-refresh UI every 60 seconds
+st_autorefresh(interval=60 * 1000, key="ui_refresh")
 
-
+FETCH_INTERVAL_MIN = 15  # fetch API every 15 minutes
 # -------------------
 # CONFIG
 # -------------------
