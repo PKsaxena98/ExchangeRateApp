@@ -1,7 +1,7 @@
 import streamlit as st
 import requests
 import pandas as pd
-from database import init_db, insert_rate, fetch_history
+from database import init_db, insert_rate, fetch_history_df
 from forecast import forecast_rates
 from streamlit_autorefresh import st_autorefresh
 from datetime import datetime, timedelta
@@ -49,7 +49,7 @@ col2.metric("EUR → INR", eur_inr)
 # -------------------
 st.subheader("📊 Historical Trend")
 
-history = fetch_history()
+history = fetch_history_df()
 df = pd.DataFrame(history, columns=["Date", "USD_INR", "EUR_INR"])
 df["Date"] = pd.to_datetime(df["Date"])
 
